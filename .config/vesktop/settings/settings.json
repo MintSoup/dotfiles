@@ -552,6 +552,9 @@
         },
         "ExpressionManager": {
             "enabled": false
+        },
+        "BetterYouTubeEmbeds": {
+            "enabled": true
         }
     },
     "uiElements": {
@@ -568,7 +571,7 @@
         "authenticated": false,
         "url": "https://api.vencord.dev/",
         "settingsSync": false,
-        "settingsSyncVersion": 1793430770499
+        "settingsSyncVersion": 1795333656097
     },
     "windowsMaterial": "none",
     "nativeTitleBar": false

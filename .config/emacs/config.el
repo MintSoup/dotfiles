@@ -106,3 +106,4 @@
   :straight t)
 
 (setq treesit-enabled-modes '(rust-ts-mode))
+(setq markdown-fontify-code-blocks-natively t)

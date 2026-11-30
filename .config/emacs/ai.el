@@ -16,7 +16,8 @@
 	  (args . ("-" "UNIX-CONNECT:/home/areg/.config/emacs/emacs-mcp-server.sock"))
 	  (env . ())))
 
-   agent-shell-chat-mode-enabled nil))
+   agent-shell-chat-mode-enabled nil
+   agent-shell-session-restore-verbosity 'full))
 
 (use-package mcp-server
   :straight (:type git :host github :repo "rhblind/emacs-mcp-server"
