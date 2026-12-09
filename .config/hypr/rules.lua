@@ -19,6 +19,7 @@ hl.window_rule({ match = { float = false, workspace = "f[1]" },   border_size = 
 -- App placement / appearance
 hl.window_rule({ match = { class = "brave-browser" },         workspace = "5" })
 hl.window_rule({ match = { class = "emacs" },                 opacity = 0.85 })
+hl.window_rule({ match = { class = "neomacs" },               opacity = 0.85 })
 hl.window_rule({ match = { class = "vesktop" },               workspace = "6" })
 hl.window_rule({ match = { class = "org.telegram.desktop" },  workspace = "6" })
 hl.window_rule({ match = { class = "Slack" },                 workspace = "6" })

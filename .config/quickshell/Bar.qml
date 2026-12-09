@@ -71,7 +71,7 @@ Variants {
 					WrapperMouseArea {
 						property int wsId: index + 1
 						property var ws: Hyprland.workspaces.values.find(w => w.id === wsId)
-						property bool active: Hyprland.focusedWorkspace?.id === wsId
+						property bool active: Hyprland.monitorFor(screen).activeWorkspace.id === wsId
 						property bool hasWindows: ws && ws.toplevels.values.length > 0
 						onClicked: Hyprland.dispatch("workspace " + wsId)
 						visible: active || hasWindows
