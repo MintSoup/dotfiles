@@ -13,6 +13,13 @@ hl.monitor({
     scale    = 1.25,
 })
 
+hl.config({
+    render = {
+        cm_auto_hdr       = 0,
+    },
+})
+
+
 ---------------
 ---- INPUT ----
 ---------------
