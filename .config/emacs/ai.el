@@ -4,6 +4,7 @@
   :straight t
   :hook (agent-shell-mode . mixed-pitch-mode)
   :config
+  (set-face-attribute 'agent-shell-markdown-table nil :inherit 'fixed-pitch)
   (setq
    agent-shell-anthropic-claude-environment
    (agent-shell-make-environment-variables
