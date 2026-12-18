@@ -29,7 +29,8 @@
   ";" '(eval-expression :wk "Eval expression")
   "g" '(magit :wk "Magit")
   "a" '(agent-shell :wk "Agent Shell")
-  "K" '(kubed-prefix-map :wk "Kubed")
+  "K" '(:keymap kubed-prefix-map :wk "Kubed")
+  "p" '(:keymap project-prefix-map :wk "Project")
   "/" '(switch-to-buffer-other-window :wk "Switch to buffer in other window")
   "SPC" '(project-find-file :wk "Find file in project"))
 
@@ -201,25 +202,25 @@
   "r" '(consult-ripgrep :wk "Ripgrep")
   "i" '(consult-imenu :wk "Symbol"))
 
-(general-create-definer my-project-leader
-  :states '(normal visual motion)
-  :prefix "SPC p")
+;; (general-create-definer my-project-leader
+;;   :states '(normal visual motion)
+;;   :prefix "SPC p")
 
-(defun +project-stop-debug ()
-  (interactive)
-  (let ((buff (gdb-get-buffer 'gdbmi)))
-	(when buff
-	  (kill-buffer buff))))
+;; (defun +project-stop-debug ()
+;;   (interactive)
+;;   (let ((buff (gdb-get-buffer 'gdbmi)))
+;; 	(when buff
+;; 	  (kill-buffer buff))))
 
 
-(my-project-leader
-  "" '(:ignore t :wk "Project")
-  "p" '(project-switch-project :wk "Open")
-  "d" '(+project-debug :wk "Debug")
-  "D" '(+project-stop-debug :wk "Stop debug")
-  ;; "i" '(projectile-invalidate-cache :wk "Invalidate cache")
-  "c" '(project-compile :wk "Compile project")
-  "r" '(+project-run :wk "Run project"))
+;; (my-project-leader
+;;   "" '(:ignore t :wk "Project")
+;;   "p" '(project-switch-project :wk "Open")
+;;   "d" '(+project-debug :wk "Debug")
+;;   "D" '(+project-stop-debug :wk "Stop debug")
+;;   ;; "i" '(projectile-invalidate-cache :wk "Invalidate cache")
+;;   "c" '(project-compile :wk "Compile project")
+;;   "r" '(+project-run :wk "Run project"))
 
 
 (general-create-definer my-mode-leader

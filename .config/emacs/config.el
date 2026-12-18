@@ -107,3 +107,14 @@
 
 (setq treesit-enabled-modes '(rust-ts-mode))
 (setq markdown-fontify-code-blocks-natively t)
+
+(defun my/compilation-find-file-bazel-truename (orig marker filename directory &rest formats)
+  "Open files reached through Bazel's execroot under their real path.
+Inside Emacs, Bazel announces its execroot as the compilation directory, and
+the execroot reaches the workspace through directory symlinks."
+  (let ((find-file-visit-truename
+         (or find-file-visit-truename
+             (string-match-p "/execroot/" (expand-file-name filename directory)))))
+    (apply orig marker filename directory formats)))
+
+(advice-add 'compilation-find-file :around #'my/compilation-find-file-bazel-truename)
