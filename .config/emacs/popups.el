@@ -1,14 +1,9 @@
 ;;; -*- lexical-binding: t -*-
 
-(defun major-mode-matcher (mode)
-  (lambda (buf act)
-	(with-current-buffer buf
-	  (eq major-mode mode))))
-
 (defun side-window-clause (matcher &rest params)
   (declare (indent defun))
   `(,(if (symbolp matcher)
-		 (major-mode-matcher matcher)
+		 `(derived-mode . ,matcher)
 	   matcher)
 	(display-buffer-reuse-window
 	 +display-buffer-in-side-window)
@@ -55,25 +50,30 @@
 		 (direction . rightmost)
 		 (window-width . 0.5))
 
-		(,(major-mode-matcher 'magit-status-mode)
+		((derived-mode . magit-status-mode)
 		 (display-buffer-reuse-window
 		  display-buffer-in-direction-kill)
 		 (direction . right)
 		 (window-width . 0.5))
 
-		(,(major-mode-matcher 'transmission-mode)
+		((derived-mode . transmission-mode)
 		 (display-buffer-reuse-window
 		  display-buffer-same-window)
 		 (inhibit-same-window . nil))
 
-		(,(major-mode-matcher 'compilation-mode)
+		((derived-mode . compilation-mode)
 		 (display-buffer-reuse-window
 		  +display-buffer-in-side-window)
 		 (window-height . 0.35))
 
 		,(side-window-clause
 		   (rx bos (or "*Warnings*" "*Messages*" "*eldoc*") eos)
-		   'window-height 0.3)))
+		   'window-height 0.3)
+		((this-command
+		  compile-goto-error compilation-display-error next-error previous-error)
+		 (display-buffer-reuse-window display-buffer-use-some-window)
+		 (some-window . mru)
+		 (inhibit-same-window . t))))
 
 
 ;; (use-package shackle

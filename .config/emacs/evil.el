@@ -170,9 +170,24 @@
   :after evil
   :config
   (evilem-default-keybindings "gs")
+
+  (evil-define-motion my/evil-avy-goto-char-2 (_count)
+	"Like `evil-avy-goto-char-2', but an operator includes the whole match.
+In operator state, step over the second char after a forward jump, like
+the `z' motion of evil-snipe.  Other states land on the first char."
+	:type inclusive
+	:jump t
+	:repeat abort
+	(let ((start (point)))
+	  (evil-without-repeat
+		(evil-enclose-avy-for-motion
+		  (call-interactively #'avy-goto-char-2)))
+	  (when (and (evil-operator-state-p) (> (point) start))
+		(forward-char))))
+
   (general-define-key :keymaps 'evilem-map
-					  "s" 'evil-avy-goto-char-2
-					  "S" 'evil-avy-goto-char-2
+					  "s" 'my/evil-avy-goto-char-2
+					  "S" 'my/evil-avy-goto-char-2
 					  "a" (evilem-create (list 'evil-forward-arg 'evil-backward-arg)))
 
   (setq avy-background t))

@@ -29,8 +29,8 @@
   ";" '(eval-expression :wk "Eval expression")
   "g" '(magit :wk "Magit")
   "a" '(agent-shell :wk "Agent Shell")
-  "K" '(:keymap kubed-prefix-map :wk "Kubed")
-  "p" '(:keymap project-prefix-map :wk "Project")
+  "K" '(:keymap kubed-prefix-map :wk "Kubed" :package kubed)
+  "p" '(:keymap project-prefix-map :wk "Project" :package project)
   "/" '(switch-to-buffer-other-window :wk "Switch to buffer in other window")
   "SPC" '(project-find-file :wk "Find file in project"))
 

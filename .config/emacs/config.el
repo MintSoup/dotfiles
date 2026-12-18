@@ -118,3 +118,27 @@ the execroot reaches the workspace through directory symlinks."
     (apply orig marker filename directory formats)))
 
 (advice-add 'compilation-find-file :around #'my/compilation-find-file-bazel-truename)
+
+(defun my/compilation-reparse-on-finish (buffer _status)
+  "Re-parse BUFFER once all output is in.
+The `rust' error regexp spans the header line and the `-->' line below it.
+When process output splits between the two, the header is parsed alone and
+the `-->' line falls through to the `gnu' rule, which takes \"--> \" as part
+of the file name."
+  (with-current-buffer buffer
+    (compilation--flush-parse (point-min) (point-max))
+    (compilation--ensure-parse (point-max))))
+
+(add-hook 'compilation-finish-functions #'my/compilation-reparse-on-finish)
+
+(defun my/compilation-reparse-on-finish (buffer _status)
+  "Re-parse BUFFER once all output is in.
+The `rust' error regexp spans the header line and the `-->' line below it.
+When process output splits between the two, the header is parsed alone and
+the `-->' line falls through to the `gnu' rule, which takes \"--> \" as part
+of the file name."
+  (with-current-buffer buffer
+    (compilation--flush-parse (point-min) (point-max))
+    (compilation--ensure-parse (point-max))))
+
+(add-hook 'compilation-finish-functions #'my/compilation-reparse-on-finish)
